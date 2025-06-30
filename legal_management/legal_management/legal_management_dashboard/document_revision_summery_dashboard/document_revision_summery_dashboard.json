@@ -1,0 +1,40 @@
+{
+ "cards": [
+  {
+   "card": "Total no. Document Revision"
+  },
+  {
+   "card": "Total Approved DR"
+  },
+  {
+   "card": "Numberof Sales Dep Approved"
+  },
+  {
+   "card": "Numberof Delivery Dep Approved"
+  },
+  {
+   "card": "Numberof COE Dep Approved"
+  },
+  {
+   "card": "Numberof HR Dep Approved"
+  }
+ ],
+ "charts": [
+  {
+   "chart": "document Revision",
+   "width": "Full"
+  }
+ ],
+ "creation": "2025-04-22 09:56:44.004972",
+ "dashboard_name": "Document Revision Summery Dashboard",
+ "docstatus": 0,
+ "doctype": "Dashboard",
+ "idx": 0,
+ "is_default": 1,
+ "is_standard": 1,
+ "modified": "2025-04-22 12:41:36.089823",
+ "modified_by": "Administrator",
+ "module": "Legal Management",
+ "name": "Document Revision Summery Dashboard",
+ "owner": "Administrator"
+}

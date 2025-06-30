@@ -1,0 +1,92 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-08-30 15:05:58.839558",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "user_full_name",
+  "user_email",
+  "state",
+  "nda_archive",
+  "original_nda",
+  "change_status",
+  "compare_legal_doc",
+  "created_by",
+  "department"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "user_full_name",
+   "fieldtype": "Data",
+   "label": "User Full Name"
+  },
+  {
+   "columns": 2,
+   "fieldname": "user_email",
+   "fieldtype": "Data",
+   "label": "User Email"
+  },
+  {
+   "columns": 2,
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State"
+  },
+  {
+   "columns": 3,
+   "fieldname": "nda_archive",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "NDA Archive"
+  },
+  {
+   "columns": 2,
+   "fieldname": "change_status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Change Status"
+  },
+  {
+   "columns": 2,
+   "fieldname": "compare_legal_doc",
+   "fieldtype": "Button",
+   "in_list_view": 1,
+   "label": "compare"
+  },
+  {
+   "columns": 3,
+   "fieldname": "original_nda",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "original_nda"
+  },
+  {
+   "fieldname": "created_by",
+   "fieldtype": "Link",
+   "label": "Created by",
+   "options": "User"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Department"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-05-29 16:27:19.535163",
+ "modified_by": "Administrator",
+ "module": "Legal Management",
+ "name": "Document Revision Archives",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
