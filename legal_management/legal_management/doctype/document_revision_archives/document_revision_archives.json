@@ -40,12 +40,13 @@
    "fieldname": "nda_archive",
    "fieldtype": "Attach",
    "in_list_view": 1,
-   "label": "NDA Archive"
+   "label": "Revised Document"
   },
   {
    "columns": 2,
    "fieldname": "change_status",
    "fieldtype": "Data",
+   "hidden": 1,
    "in_list_view": 1,
    "label": "Change Status"
   },
@@ -54,19 +55,19 @@
    "fieldname": "compare_legal_doc",
    "fieldtype": "Button",
    "in_list_view": 1,
-   "label": "compare"
+   "label": "Compare"
   },
   {
    "columns": 3,
    "fieldname": "original_nda",
    "fieldtype": "Attach",
    "in_list_view": 1,
-   "label": "original_nda"
+   "label": "Original Document"
   },
   {
    "fieldname": "created_by",
-   "fieldtype": "Link",
-   "label": "Created by",
+   "fieldtype": "Data",
+   "label": "Reviewed by",
    "options": "User"
   },
   {
@@ -79,7 +80,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-05-29 16:27:19.535163",
+ "modified": "2025-10-14 16:16:50.136093",
  "modified_by": "Administrator",
  "module": "Legal Management",
  "name": "Document Revision Archives",

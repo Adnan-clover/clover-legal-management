@@ -6,29 +6,54 @@ from frappe.model.document import Document
 from frappe.utils import formatdate, money_in_words
 from frappe import _
 from frappe.utils import nowdate, add_days, cint
+from document_compare.validator import validate_document_checklist
+import frappe.utils
 
 
-class DocumentRevision(Document):
+class DocumentRevision(Document):    
     def before_save(self):
+        print(">>>>>>>>>>> before save", self.nda_document)
         old_doc = self.get_doc_before_save()
+        print(">>> old doc",old_doc)
         if not self.is_new() and old_doc and not old_doc.workflow_state == "Draft" and not old_doc.workflow_state == self.workflow_state:
+            print(">>>>>>>>>>> state changed")
             roles = frappe.get_roles(frappe.session.user)
+            print(">>> roles", roles)
             if not self.revised_nda and 'LEGAL' in roles:
+                print(">>>>>>>>>>> revised nda missing")
                 return
             if self.revised_nda:
+                print(">>>>>>>>>>> Document Changed")
                 row = self.append('nda_revisions', {})
                 row.original_nda = self.nda_document
                 row.nda_archive = self.revised_nda
                 row.created_by = self.custom_department_email
                 row.change_status = "Document Changed"
                 row.department = self.custom_department
-                self.nda_document = self.revised_nda
+                # self.nda_document = self.revised_nda
                 self.revised_nda = None
             else:
+                print(">>>>>>>>>>> No Change in Document")
                 row = self.append('nda_revisions', {})
                 row.nda_archive = self.nda_document
-                row.created_by = frappe.session.user
+                row.created_by = self.custom_department_email
                 row.change_status = "No Change"
+        else:
+            print(">>> no changes <<<<")
+
+    #     print(">>>>>>>>>>> before save", self.nda_document)
+    #     import os
+    #     if os.path.exists(self.nda_document):
+    #         print("✅ File exists.")
+    #     else:
+    #         print("❌ File does not exist.")
+    #     # check_points_response = validate_document_checklist(self.nda_document, True)
+    #     # print(">>>>>>>>>> check_points_response", check_points_response)
+
+    # def after_save(self):
+    #     print(">>>>>>>>>>>> after save",self.nda_document)
+
+
 
 
     def on_update(self):
@@ -299,3 +324,12 @@ def send_expiry_reminders():
 #     frappe.response.filename = "Document_Revision_Report.xlsx"
 #     frappe.response.filecontent = bio.getvalue()
 #     frappe.response.type = "binary"
+
+
+# @frappe.whitelist()
+# def get_current_user_department():
+#     """Return the logged-in user's department."""
+#     user = frappe.session.user
+#     dept = frappe.db.get_value("User", user, "Username")
+#     print(">>> department", dept)
+#     return dept or ""

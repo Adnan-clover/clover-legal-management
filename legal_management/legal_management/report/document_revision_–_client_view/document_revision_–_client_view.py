@@ -37,6 +37,9 @@ def execute(filters=None):
             "custom_signed_by_clover_infotech",
             "custom_signed_by_client",
             # Add your own custom fields for previous update / sales person / closed date if any
+            "custom_insurance",                         # ✅ Required
+            "custom_intellectual_property_rights",      # ✅ Required
+            "custom_anticorruption_clause", 
         ],
         order_by="custom_posting_date desc",
     )
@@ -63,9 +66,9 @@ def execute(filters=None):
             "end":    getdate(d.custom_end_date),
             "remarks":d.custom_remarks or "",
             "signed": signed_status,
-            "leave":  "No",              # update if you add this flag
-            "ipr":    "No",
-            "anti":   "No",
+            "leave":  "Yes" if d.custom_insurance else "No",              # update if you add this flag
+            "ipr":    "Yes" if d.custom_intellectual_property_rights else "No",
+            "anti":   "Yes" if d.custom_anticorruption_clause else "No",
         })
 
     return cols, data
