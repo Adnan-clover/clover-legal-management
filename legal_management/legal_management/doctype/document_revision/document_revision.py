@@ -79,7 +79,7 @@ class DocumentRevision(Document):
                     <li><strong>End Date:</strong> {formatdate(self.custom_end_date)}</li>
                     <li><strong>Amount:</strong> {money_in_words(self.custom_amount)} ({self.custom_amount})</li>
                 </ul>
-                <p>Please <a href="http://192.168.2.200:8001/app/document-revision/{self.name}">click here</a> to review the document.</p>
+                <p>Please <a href="http://192.168.22.220:8001/app/document-revision/{self.name}">click here</a> to review the document.</p>
                 <p>Regards,<br>Legal Team</p>
             """
 
